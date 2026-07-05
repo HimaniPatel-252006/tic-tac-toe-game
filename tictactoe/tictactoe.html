@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC-TAC-TOE game</title>
+    <link rel="stylesheet" href="./bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <script src="./jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+           
+            $(".game").hide()
+            $("#pbtn").click(function(){
+               $("#info").slideUp(function(){
+                 $(".game").slideDown(1000)
+               })
+            })
+            $(".btn").text("")
+            var flag="O"
+            $(".btn").click(function(){
+                var p1=$("#p1").val();
+                var p2=$("#p2").val();
+                $(this).text(flag)
+                $(this).attr({"disabled":"1"})
+                if(flag=="O"){
+                    $("#pl").text(p2 +"'s turn")
+                    flag="X"
+                    win1()
+                }
+                else{
+                    $("#pl").text(p1 +"'s turn")
+                    flag="O"
+                    win2()
+                }
+                
+                tie()
+            })
+        })
+        function win1(){
+            var p1=$("#p1").val();
+                var p2=$("#p2").val();
+             if(($("#btn1").text()!=="" && $("#btn1").text()==$("#btn2").text() && $("#btn2").text() == $("#btn3").text()) ||
+                ($("#btn4").text()!=="" && $("#btn4").text()==$("#btn5").text() && $("#btn5").text() == $("#btn6").text()) ||
+                ($("#btn7").text()!=="" && $("#btn7").text()==$("#btn8").text() && $("#btn8").text() == $("#btn9").text())||
+                ($("#btn1").text()!=="" && $("#btn1").text()==$("#btn5").text() && $("#btn5").text() == $("#btn9").text())||
+                ($("#btn3").text()!=="" && $("#btn3").text()==$("#btn5").text() && $("#btn5").text() == $("#btn7").text())||
+                ($("#btn1").text()!=="" && $("#btn1").text()==$("#btn4").text() && $("#btn4").text() == $("#btn7").text())||
+                ($("#btn2").text()!=="" && $("#btn2").text()==$("#btn5").text() && $("#btn5").text() == $("#btn8").text())||
+                ($("#btn3").text()!=="" && $("#btn3").text()==$("#btn6").text() && $("#btn6").text() == $("#btn9").text())){
+                alert(p1 + " won!!!")
+                location.href="./tictactoe.html" //to clear the selected btns
+            }
+        }
+        function win2(){
+            var p1=$("#p1").val();
+                var p2=$("#p2").val();
+            if(($("#btn1").text()!=="" && $("#btn1").text()==$("#btn2").text() && $("#btn2").text() == $("#btn3").text()) ||
+                ($("#btn4").text()!=="" && $("#btn4").text()==$("#btn5").text() && $("#btn5").text() == $("#btn6").text()) ||
+                ($("#btn7").text()!=="" && $("#btn7").text()==$("#btn8").text() && $("#btn8").text() == $("#btn9").text())||
+                ($("#btn1").text()!=="" && $("#btn1").text()==$("#btn5").text() && $("#btn5").text() == $("#btn9").text())||
+                ($("#btn3").text()!=="" && $("#btn3").text()==$("#btn5").text() && $("#btn5").text() == $("#btn7").text())||
+                ($("#btn1").text()!=="" && $("#btn1").text()==$("#btn4").text() && $("#btn4").text() == $("#btn7").text())||
+                ($("#btn2").text()!=="" && $("#btn2").text()==$("#btn5").text() && $("#btn5").text() == $("#btn8").text())||
+                ($("#btn3").text()!=="" && $("#btn3").text()==$("#btn6").text() && $("#btn6").text() == $("#btn9").text())){
+                alert( p2 +" won!!!")
+                location.href="./tictactoe.html" //to clear the selected btns
+            }
+        }
+        function tie(){
+            if($("#btn1").text()!=="" && $("#btn2").text()!=="" && $("#btn3").text()!=="" && $("#btn4").text()!=="" && $("#btn5").text()!=="" && $("#btn6").text()!=="" && $("#btn7").text()!=="" && $("#btn8").text()!=="" && $("#btn9").text()!==""){
+                alert("game over!!! No one is winner!!!")
+                location.href="./tictactoe.html"
+            }
+        }
+    </script>
+    <style>
+        button{
+            width: 100px;
+            height: 100px;
+            border-radius: 15px !important;
+            
+        }
+        h1{
+            color: white;
+            background-color: rgb(8, 79, 8);
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .label{
+            margin-top: 20px;
+            color:  rgb(8, 79, 8);
+            font-size: 30px;
+           
+        }
+       
+        fieldset{
+            background-color:green ;
+            width: 20%;
+            margin-top: 20%;
+            margin-left: 600px;
+            border-radius: 10px;
+        }
+        #nm{
+            margin-left: 50px;
+            margin-bottom: 5px;
+        }
+        #pbtn{
+            height: 30px;
+            margin-left: 20%;
+            margin-top: 10PX;
+        }
+        .btn{
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div id="info">
+    <fieldset>
+        <legend style="font-weight: bold; ;"> PLAYER INFORMATION</legend>
+              <div id="nm">
+                    <label for="p1">ENTER NAME OF PLAYER1:</label><br>
+                    <input type="text" name="" id="p1" placeholder="player1"><br>
+                    <label for="p2">ENTER NAME OF PLAYER2:</label><br>
+                    <input type="text" name="" id="p2" placeholder="PLAYER2"><br>
+                    <button id="pbtn">Submit</button>
+              </div>
+    </fieldset>
+        
+    </div>
+   <div class="game">
+     <center>
+        <h1 >TIC-TOE-TAC GAME </h1>
+        <div class="container wt-5 mt-5 pt-5" >
+            <button class="btn btn-success" id="btn1">X</button>
+            <button class="btn btn-success" id="btn2">X</button>
+            <button class="btn btn-success " id="btn3">X</button><br>
+            <button class="btn btn-success my-1" id="btn4">X</button>
+            <button class="btn btn-success my-1" id="btn5">X</button>
+            <button class="btn btn-success my-1" id="btn6">X</button><br>
+            <button class="btn btn-success" id="btn7">X</button>
+            <button class="btn btn-success" id="btn8">X</button>
+            <button class="btn btn-success" id="btn9">X</button>
+      </div>
+      <div class="label">
+        <label for="" id="pl"></label>
+      </div>
+    </center>
+   </div>
+</body>
+</html>
